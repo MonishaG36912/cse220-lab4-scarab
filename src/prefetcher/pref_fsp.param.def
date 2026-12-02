@@ -1,0 +1,21 @@
+/* -*- Mode: c -*- */
+
+/* Fractional-Stride PC prefetcher (FSP) parameters. See pref_fsp.c.
+
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+DEF_PARAM(pref_fsp_sets          , PREF_FSP_SETS          , uns  , uns  , 64  , ) // table sets
+DEF_PARAM(pref_fsp_ways          , PREF_FSP_WAYS          , uns  , uns  , 4   , ) // table ways
+DEF_PARAM(pref_fsp_conf_thresh   , PREF_FSP_CONF_THRESH   , uns  , uns  , 2   , ) // confidence (0..7) needed to prefetch
+DEF_PARAM(pref_fsp_lookahead     , PREF_FSP_LOOKAHEAD     , uns  , uns  , 16  , ) // accesses of the PC to run ahead
+DEF_PARAM(pref_fsp_min_dist      , PREF_FSP_MIN_DIST      , uns  , uns  , 4   , ) // minimum lines ahead
+DEF_PARAM(pref_fsp_max_dist      , PREF_FSP_MAX_DIST      , uns  , uns  , 64  , ) // maximum lines ahead
+DEF_PARAM(pref_fsp_degree        , PREF_FSP_DEGREE        , uns  , uns  , 4   , ) // max prefetches per trigger
+DEF_PARAM(pref_fsp_min_stride    , PREF_FSP_MIN_STRIDE    , uns  , uns  , 4   , ) // min |stride| (1/16 line units) to prefetch
+DEF_PARAM(pref_fsp_max_delta     , PREF_FSP_MAX_DELTA     , uns  , uns  , 256 , ) // |line delta| above this is a discontinuity
+DEF_PARAM(pref_fsp_alloc_on_hit  , PREF_FSP_ALLOC_ON_HIT  , Flag , Flag , FALSE, ) // allocate entries on cache hits too
+DEF_PARAM(pref_fsp_adapt_la      , PREF_FSP_ADAPT_LA      , Flag , Flag , FALSE, ) // per-PC lookahead grows on late prefetches
+DEF_PARAM(pref_fsp_max_la        , PREF_FSP_MAX_LA        , uns  , uns  , 32  , ) // ceiling of the adaptive lookahead
+DEF_PARAM(pref_fsp_acc_filter    , PREF_FSP_ACC_FILTER    , Flag , Flag , FALSE, ) // per-PC accuracy throttle
+DEF_PARAM(pref_fsp_acc_thresh    , PREF_FSP_ACC_THRESH    , uns  , uns  , 25  , ) // % accuracy below which a PC is throttled
+DEF_PARAM(pref_fsp_lowacc_mode   , PREF_FSP_LOWACC_MODE   , uns  , uns  , 0   , ) // low-acc PC: 0 degree-1 throttle, 1 demote to MLC, 2 drop (1/8 probes)

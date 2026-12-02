@@ -1,0 +1,50 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "_experiment": "CSE220 Lab 4 final: golden_cove baseline vs. FSP (fractional-stride PC prefetcher, lookahead 8, per-PC accuracy filter) + stream at DCACHE, stream at MLC. SPEC2017 rate_int, top-3 SimPoints. Copy to scarab-infra/json/ and run: ./sci --sim lab4exp",
+  "experiment": "lab4exp",
+  "workload_manager": "manual",
+  "root_dir": "/home/monishaunix",
+  "application_dir": "/home/monishaunix",
+  "scarab_path": "/home/monishaunix/cse220/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/home/monishaunix/traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": "memtrace",
+      "warmup": null
+    }
+  ],
+  "configurations": {
+    "base": {
+      "params": "",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "final": {
+      "params": "--pref_dl0_fill_dcache 1 --pref_num_dcache_prefetchers 2 --pref_dcache_prefetchers TYPE_FSP,DEST_DCACHE,TYPE_STREAM,DEST_DCACHE --pref_num_mlc_prefetchers 1 --pref_mlc_prefetchers TYPE_STREAM,DEST_MLC --pref_fsp_lookahead 8 --pref_fsp_acc_filter 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "visualize": {
+    "baseline": "base",
+    "configs": [
+      "base",
+      "final"
+    ],
+    "counters": [
+      "IPC"
+    ]
+  }
+}
